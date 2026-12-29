@@ -808,7 +808,7 @@ class FDLowRankInverseRootTest(chex.TestCase):
     prev_eigvecs = prev_eigvecs[:size, :]
     self.assertEqual(np.abs(prev_eigvecs[size:]).sum(), 0.0)
     half = np.float64(prev_eigvecs) * np.sqrt(np.float64(eigs))
-    full_cov = half.dot(half.T) + added_cov
+    full_cov = half.dot(half.T) + added_cov  # pyrefly: ignore[missing-attribute]
     s, new_v = np.linalg.eigh(np.float64(full_cov))
     s = np.flip(s)  # Descending order.
     new_v = np.flip(new_v, axis=1)
